@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Youssef Shehata | Video Editor</title>
+<link rel="icon" href="data:,🎬">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b0d; --bg2:#141417; --card:#1a1a1e;
+  --text:#f2f2f0; --muted:#9a9a9f; --accent:#e8b84b; --accent2:#e2574a;
+  --border:#2a2a2f;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    --bg:#0b0b0d; --bg2:#141417; --card:#1a1a1e; --text:#f2f2f0; --muted:#9a9a9f; --border:#2a2a2f;
+  }
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth; scroll-padding-top:env(safe-area-inset-top,0px);}
+body{
+  background:var(--bg); color:var(--text);
+  font-family:'Tajawal',sans-serif;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+  overflow-x:hidden;
+}
+a{color:inherit; text-decoration:none;}
+.container{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+/* nav */
+header{
+  position:fixed; top:0; right:0; left:0; z-index:50;
+  padding:env(safe-area-inset-top,0px) 0 0;
+  background:rgba(11,11,13,.75); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+}
+nav{display:flex; align-items:center; justify-content:space-between; height:70px;}
+.logo{font-weight:900; font-size:1.3rem; letter-spacing:.5px;}
+.logo span{color:var(--accent);}
+.nav-links{display:flex; gap:28px; font-weight:500;}
+.nav-links a{color:var(--muted); transition:.2s;}
+.nav-links a:hover{color:var(--text);}
+.menu-btn{display:none; background:none; border:none; color:var(--text); font-size:1.5rem;}
+
+/* hero */
+.hero{
+  min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+  text-align:center; position:relative; padding:140px 24px 80px;
+  background:
+    radial-gradient(60% 50% at 50% 0%, rgba(232,184,75,.12), transparent 60%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 100%);
+}
+.eyebrow{color:var(--accent); font-weight:700; letter-spacing:3px; font-size:.85rem; margin-bottom:18px;}
+.hero h1{font-size:clamp(2.4rem,7vw,5rem); font-weight:900; line-height:1.1; margin-bottom:18px;}
+.hero h1 .hl{color:var(--accent);}
+.hero p{color:var(--muted); font-size:1.15rem; max-width:560px; margin-bottom:34px;}
+.btn-row{display:flex; gap:16px; flex-wrap:wrap; justify-content:center;}
+.btn{padding:14px 30px; border-radius:40px; font-weight:700; transition:.25s; display:inline-block;}
+.btn-primary{background:var(--accent); color:#111;}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 30px rgba(232,184,75,.3);}
+.btn-ghost{border:1px solid var(--border); color:var(--text);}
+.btn-ghost:hover{border-color:var(--accent); color:var(--accent);}
+
+section{padding:90px 0;}
+.sec-title{font-size:clamp(1.8rem,4vw,2.6rem); font-weight:900; margin-bottom:10px;}
+.sec-sub{color:var(--muted); margin-bottom:46px; max-width:600px;}
+
+/* about */
+.about-grid{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+.about-photo{
+  aspect-ratio:1/1; border-radius:20px; background:linear-gradient(145deg,var(--card),var(--bg2));
+  border:1px solid var(--border); overflow:hidden;
+}
+.about-photo img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.tags{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px;}
+.tag{padding:8px 16px; border:1px solid var(--border); border-radius:30px; font-size:.85rem; color:var(--muted);}
+
+/* portfolio */
+.cat-nav{display:flex; gap:10px; flex-wrap:wrap; margin-bottom:50px;}
+.cat-nav a{padding:8px 18px; border:1px solid var(--border); border-radius:30px; font-size:.85rem; color:var(--muted); transition:.2s;}
+.cat-nav a:hover{border-color:var(--accent); color:var(--accent);}
+.cat-section{margin-bottom:58px;}
+.cat-head{display:flex; align-items:baseline; gap:12px; margin-bottom:22px; scroll-margin-top:90px;}
+.cat-head h3{font-size:1.5rem; font-weight:900;}
+.cat-head span{color:var(--muted); font-size:.85rem;}
+.grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.card{
+  border-radius:16px; overflow:hidden; background:var(--card); border:1px solid var(--border);
+  cursor:pointer; transition:.3s;
+}
+.card:hover{transform:translateY(-6px); border-color:var(--accent);}
+.thumb{
+  aspect-ratio:9/16; display:flex; align-items:center; justify-content:center; position:relative; overflow:hidden;
+}
+.thumb::before{content:""; position:absolute; inset:0; background-image:repeating-linear-gradient(135deg, rgba(255,255,255,.035) 0 2px, transparent 2px 14px);}
+.thumb img{
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:1;
+  transition:transform .4s ease;
+}
+.card:hover .thumb img{transform:scale(1.04);}
+.thumb-svg{width:38px; height:38px; position:relative; z-index:0;}
+.thumb-badge{width:76px; height:76px; border-radius:50%; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; position:relative; z-index:0; box-shadow:0 10px 26px rgba(0,0,0,.4);}
+.thumb-tag{position:absolute; top:12px; inset-inline-end:12px; font-size:.65rem; font-weight:700; letter-spacing:.3px; padding:4px 10px; border-radius:20px; background:rgba(0,0,0,.6); backdrop-filter:blur(6px); color:#fff; border:1px solid rgba(255,255,255,.16); z-index:2;}
+.thumb-medical{color:#ef6d63; background:radial-gradient(circle at 28% 22%, rgba(239,109,99,.16), transparent 60%), linear-gradient(135deg,#3a1d1d,#140a0a);}
+.thumb-realestate{color:#e8b84b; background:radial-gradient(circle at 28% 22%, rgba(232,184,75,.16), transparent 60%), linear-gradient(135deg,#2a2412,#100d07);}
+.thumb-beauty{color:#e36ea0; background:radial-gradient(circle at 28% 22%, rgba(227,110,160,.16), transparent 60%), linear-gradient(135deg,#3a1d30,#140a12);}
+.thumb-nutrition{color:#6ed88a; background:radial-gradient(circle at 28% 22%, rgba(110,216,138,.16), transparent 60%), linear-gradient(135deg,#1d3a22,#0a150d);}
+.thumb-dental{color:#5fd0d6; background:radial-gradient(circle at 28% 22%, rgba(95,208,214,.16), transparent 60%), linear-gradient(135deg,#123536,#071818);}
+.thumb-clothing{color:#b48af0; background:radial-gradient(circle at 28% 22%, rgba(180,138,240,.16), transparent 60%), linear-gradient(135deg,#2a1d3a,#100a18);}
+.thumb-academy{color:#5fd6c9; background:radial-gradient(circle at 28% 22%, rgba(95,214,201,.16), transparent 60%), linear-gradient(135deg,#123a39,#061616);}
+.thumb::after{content:"▶"; width:44px; height:44px; border-radius:50%; background:rgba(0,0,0,.55); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.3);
+  color:#fff; display:flex; align-items:center; justify-content:center; font-size:.85rem; padding-right:3px; position:absolute; bottom:12px; inset-inline-start:12px; z-index:2; transition:transform .25s ease, background .25s ease;}
+.card:hover .thumb::after{transform:scale(1.1); background:var(--accent); color:#111; border-color:var(--accent);}
+.card-body{padding:18px;}
+.card-title{font-weight:700; font-size:1.05rem;}
+
+/* contact */
+.contact-box{
+  background:var(--card); border:1px solid var(--border); border-radius:24px; padding:54px;
+  display:grid; grid-template-columns:1fr auto; align-items:center; gap:30px;
+}
+.contact-links{display:flex; gap:16px; flex-wrap:wrap;}
+footer{border-top:1px solid var(--border); padding:30px 0; text-align:center; color:var(--muted); font-size:.85rem;}
+
+@media(max-width:800px){
+  .nav-links{position:fixed; inset:70px 0 auto 0; background:var(--bg2); flex-direction:column; padding:20px 24px;
+    border-bottom:1px solid var(--border); transform:translateY(-130%); transition:.3s;}
+  .nav-links.open{transform:translateY(0);}
+  .menu-btn{display:block;}
+  .about-grid{grid-template-columns:1fr;}
+  .grid{grid-template-columns:1fr 1fr; gap:16px;}
+  .contact-box{grid-template-columns:1fr; text-align:center;}
+}
+@media(max-width:520px){ .grid{grid-template-columns:1fr 1fr; gap:12px;} .card-body{padding:12px;} .card-title{font-size:.92rem;} }
+
+/* modal player (vertical 9:16 for reels) */
+.modal{position:fixed; inset:0; background:rgba(5,5,6,.94); z-index:300; display:none; align-items:center; justify-content:center; padding:24px;}
+.modal.open{display:flex;}
+.modal-inner{width:min(100%, calc((100vh - 100px) * 9 / 16)); width:min(100%, calc((100dvh - 100px) * 9 / 16));}
+.modal-frame{position:relative; aspect-ratio:9/16; border-radius:14px; overflow:hidden; background:#000; box-shadow:0 20px 60px rgba(0,0,0,.5);}
+.modal-frame iframe{position:absolute; inset:0; width:100%; height:100%; border:0;}
+.modal-close{display:block; margin:0 0 12px auto; background:var(--card); border:1px solid var(--border); color:var(--text); width:40px; height:40px; border-radius:50%; font-size:1.1rem; cursor:pointer;}
+.modal-close:hover{border-color:var(--accent); color:var(--accent);}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container"><nav>
+    <div class="logo">Youssef Shehata<span>.</span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">نبذة عني</a>
+      <a href="#work">أعمالي</a>
+      <a href="#contact">تواصل</a>
+    </div>
+    <button class="menu-btn" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+  </nav></div>
+</header>
+
+<section class="hero" id="home">
+  <div class="eyebrow">VIDEO EDITOR &amp; MOTION ARTIST</div>
+  <h1>بحوّل اللقطات الخام<br>لـ <span class="hl">حكاية بصرية</span></h1>
+  <p>مونتير فيديو متخصص في المونتاج، الكولور، والموشن جرافيك — بقدّم شغل بيشد العين وبيوصل الرسالة بأسرع وقت.</p>
+  <div class="btn-row">
+    <a href="#work" class="btn btn-primary">شوف شغلي</a>
+    <a href="#contact" class="btn btn-ghost">تواصل معايا</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-photo">
+      <img src="img/MainImage.jpeg" alt="يوسف شحاتة">
+    </div>
+    <div>
+      <div class="eyebrow">عن المونتير</div>
+      <h2 class="sec-title">نبذة عني</h2>
+      <p class="sec-sub">اكتب هنا قصة بسيطة عن خبرتك، سنين الشغل، ونوعية المشاريع اللي اشتغلت عليها (إعلانات، ريلز، أفلام قصيرة، يوتيوب...).</p>
+      <div class="tags">
+        <span class="tag">Premiere Pro</span>
+        <span class="tag">After Effects</span>
+        <span class="tag">Color Grading</span>
+        <span class="tag">Motion Graphics</span>
+        <span class="tag">Sound Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="container">
+    <div class="eyebrow">PORTFOLIO</div>
+    <h2 class="sec-title">أحدث الأعمال</h2>
+    <p class="sec-sub">مجموعة موسّعة من المشاريع، مقسّمة حسب المجال. دوس على أي فيديو تتفرج عليه فورًا هنا في الموقع.</p>
+    <div class="cat-nav" id="catNav"></div>
+    <div id="workSections"></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <div>
+        <h2 class="sec-title" style="margin-bottom:8px">جاهز نشتغل مع بعض؟</h2>
+        <p class="sec-sub" style="margin-bottom:0">ابعتلي تفاصيل مشروعك وهرد عليك بسرعة.</p>
+      </div>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:u.shehata@gmail.com">راسلني</a>
+        <a class="btn btn-ghost" href="https://wa.me/201006582586" target="_blank" rel="noopener">واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Youssef Shehata — جميع الحقوق محفوظة</footer>
+
+<div class="modal" id="videoModal">
+  <div class="modal-inner">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-frame"><iframe id="modalFrame" allow="autoplay; fullscreen" allowfullscreen></iframe></div>
+  </div>
+</div>
+
+<script>
+const categories = [
+  {key:'medical', label:'القسم الطبي', items:[
+    {title:'توعية طبية: المخ والأعصاب', url:'https://drive.google.com/file/d/1FMaTgCJ7OcPGhVQ_cm2D5z4OrtQCbgvO/view?usp=drivesdk'},
+    {title:'غلطة واحدة ممكن تكلفك كتير', url:'https://drive.google.com/file/d/1pmAn9fB6XetMVz1lAZ9Wki9-4Dg18nbr/view?usp=drivesdk'},
+    {title:'جلسة كشف طبي شامل', url:'https://drive.google.com/file/d/1MA7lWb1gOBPVA58Pg5qUD_9uCKgiSdvh/view?usp=drivesdk'},
+    {title:'داخل المعمل: دقة في كل تحليل', url:'https://drive.google.com/file/d/1sSA8Ip5FzFpzpUjJC70JSJVCVip2W5pB/view?usp=drivesdk'},
+    {title:'متى تكون الجراحة ضرورة؟', url:'https://drive.google.com/file/d/1bgSoRJUOKWUHIZXRFJGkz8oGvIzMwefd/view?usp=drivesdk'},
+  ]},
+  {key:'realestate', label:'القسم العقاري', items:[
+    {title:'إعمار العقارية - حملة تسويقية', url:'https://drive.google.com/file/d/1qZXHrzGRiydkauPKTMGHtG3IjrWjwoXo/view?usp=drivesdk'},
+    {title:'إعمار - عرض ترويجي للمشروع', url:'https://drive.google.com/file/d/1108rSyzNO3OSlsrK6JBE6cgd9EMAm9MY/view?usp=drivesdk'},
+  ]},
+  {key:'beauty', label:'قسم التجميل', items:[
+    {title:'ليزر إزالة الشعر للرجال', url:'https://drive.google.com/file/d/1t0rmCEXv97y0TVrMPX5Lh_aLtdktvUHn/view?usp=drivesdk'},
+    {title:'سكين بوستر لبشرة مشرقة ونضرة', url:'https://drive.google.com/file/d/1meQPd7qN58IszOzQPXdRzsnVlcBUJbli/view?usp=drivesdk'},
+    {title:'عناية متخصصة بصحة الشعر', url:'https://drive.google.com/file/d/1LtQ2l1VbrgitK5os_cCmZfJYyOEqac3s/view?usp=drivesdk'},
+    {title:'حقن الفيلر لملامح طبيعية', url:'https://drive.google.com/file/d/17hsmAFswWDfVgxPbDy-E283h_7o2-WgH/view?usp=drivesdk'},
+    {title:'علاج الندبات والآثار', url:'https://drive.google.com/file/d/1TwqTdnUQPkEQCFoFCY8So8cLXCf9Xrcj/view?usp=drivesdk'},
+    {title:'تفتيح المناطق الحساسة بأمان', url:'https://drive.google.com/file/d/1c_AntvRc_AYDVVIqkY13v2NoNHQ5q50L/view?usp=drivesdk'},
+    {title:'جلسات الأوكسجين لنضارة البشرة', url:'https://drive.google.com/file/d/1g9aEsZGBpb-La4cYAglOFCkfrMavwOnx/view?usp=drivesdk'},
+    {title:'علاج تصبغات واسمرار البشرة', url:'https://drive.google.com/file/d/1oaJb5oUc-_5PiK9ct9rvrwIpu2DjiNXQ/view?usp=drivesdk'},
+    {title:'جلسة تنظيف بشرة احترافية', url:'https://drive.google.com/file/d/1fjzBBk6ytClV2Wno3ih__qaAzCqePmTy/view?usp=drivesdk'},
+  ]},
+  {key:'nutrition', label:'قسم التغذية', items:[
+    {title:'هل أنت في رجيم؟ - توعية غذائية', url:'https://drive.google.com/file/d/1wSPzthpFBy0DRX-jAWfGNdUA6KxtVNA-/view?usp=drivesdk'},
+    {title:'المكملات الغذائية: الاستخدام الصح', url:'https://drive.google.com/file/d/1FHDmGWYXq2IuLFHToQi36jbjP_YwOGo4/view?usp=drivesdk'},
+  ]},
+  {key:'dental', label:'قسم الأسنان', items:[
+    {title:'ابتسامة واثقة من أول نظرة', url:'https://drive.google.com/file/d/1jlB5-s389spLmcFtVnWcF6q_OSHCeQNQ/view?usp=drivesdk'},
+    {title:'تقويم الأسنان: قصة نجاح متكاملة', url:'https://drive.google.com/file/d/1hBmfHyz4G3uUgfdh6txnuJvoCfH2oWWj/view?usp=drivesdk'},
+    {title:'تحول جذري في صحة الفم والأسنان', url:'https://drive.google.com/file/d/1f5VbrmBoLos6lMhxNo1GrmTjIGeLSgyi/view?usp=drivesdk'},
+    {title:'رحلة تقويم الأسنان خطوة بخطوة', url:'https://drive.google.com/file/d/1uhxEf6qd1jMTubmGkKhzJX3qnWW47kKS/view?usp=drivesdk'},
+    {title:'نتيجة علاج تقويم الأسنان', url:'https://drive.google.com/file/d/1MhdMuCvuF76B3EVFBWhkdz8REiVHHLmJ/view?usp=drivesdk'},
+   
+  ]},
+  {key:'clothing', label:'برندات الملابس', items:[
+    {title:'تمبو - إطلالة العروض الجديدة', url:'https://drive.google.com/file/d/1xHGSgBANBB3NXEVbEB8KLWDiGSffUWSB/view?usp=drivesdk'},
+    {title:'تمبو - كولكشن مختار بعناية', url:'https://drive.google.com/file/d/1c_gyCSNGqGsH5ouCm-JhgxLG9jbdVN19/view?usp=drivesdk'},
+    {title:'تمبو - ستايل العصر', url:'https://drive.google.com/file/d/1kfapHW73dLJPAKFh2mIHGaZp8m7Snx-2/view?usp=drivesdk'},
+  ]},
+  {key:'academy', label:'الأكاديميات البرمجية', items:[
+    {title:'I-Coder - إعلان تقني احترافي', url:'https://drive.google.com/file/d/1gWp29HY7CfUQxW42lP59EgV5rdF9v1zx/view?usp=drivesdk'},
+    {title:'I-Coder - حملة تسويقية رقمية', url:'https://drive.google.com/file/d/1EVYhzCZm4Z3zP-BuhnMzeh8uP1AyjFYr/view?usp=drivesdk'},
+  ]},
+];
+
+function getId(url){ const m = url.match(/\/d\/([^/]+)/); return m ? m[1] : ''; }
+
+function openModal(url){
+  document.getElementById('modalFrame').src = `https://drive.google.com/file/d/${getId(url)}/preview`;
+  document.getElementById('videoModal').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('videoModal').classList.remove('open');
+  document.getElementById('modalFrame').src = '';
+}
+document.getElementById('videoModal').addEventListener('click', e=>{ if(e.target.id==='videoModal') closeModal(); });
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeModal(); });
+
+const catSVG = {
+  medical: '<svg viewBox="0 0 100 100"><path d="M8 52h16l9-22 12 42 10-30 8 10h29" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  realestate: '<svg viewBox="0 0 100 100"><path d="M12 85V40h22v45M40 85V22h26v63M74 85V48h16v37" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M18 50h10M18 60h10M18 70h10M46 32h18M46 42h18M46 52h18M46 62h18M80 56h8M80 66h8" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>',
+  beauty: '<svg viewBox="0 0 100 100"><rect x="35" y="35" width="30" height="45" rx="6" fill="none" stroke="currentColor" stroke-width="3.5"/><rect x="42" y="22" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M74 20l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="currentColor" opacity=".85"/></svg>',
+  nutrition: '<svg viewBox="0 0 100 100"><path d="M50 38c-14-10-30-4-30 16 0 18 14 32 30 32s30-14 30-32c0-20-16-26-30-16z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 38V22" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/><path d="M50 26c6-8 16-8 18 0-8 4-14 2-18 0z" fill="currentColor" opacity=".85"/></svg>',
+  dental: '<svg viewBox="0 0 100 100"><path d="M50 12c-10 0-16 6-22 6-8 0-14 7-14 18 0 14 7 24 11 34 3 8 7 14 13 14 5 0 6-10 12-10s7 10 12 10c6 0 10-6 13-14 4-10 11-20 11-34 0-11-6-18-14-18-6 0-12-6-22-6z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>',
+  clothing: '<svg viewBox="0 0 100 100"><circle cx="50" cy="18" r="6" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M50 24v6M20 55l30-19 30 19-10 6v24H30V61z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/></svg>',
+  academy: '<svg viewBox="0 0 100 100"><rect x="15" y="22" width="70" height="46" rx="4" fill="none" stroke="currentColor" stroke-width="3.5"/><path d="M38 34l-10 10 10 10M62 34l10 10-10 10" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 78h84l-6 10H14z" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></svg>'
+};
+
+const navEl = document.getElementById('catNav');
+const wrap = document.getElementById('workSections');
+categories.forEach(cat=>{
+  if(!cat.items.length) return;
+  const a = document.createElement('a');
+  a.href = '#cat-'+cat.key;
+  a.textContent = cat.label;
+  navEl.appendChild(a);
+
+  const sec = document.createElement('div');
+  sec.className = 'cat-section';
+  sec.innerHTML = `<div class="cat-head" id="cat-${cat.key}"><h3>${cat.label}</h3><span>${cat.items.length} فيديو</span></div><div class="grid"></div>`;
+  const g = sec.querySelector('.grid');
+  cat.items.forEach(p=>{
+    const id = getId(p.url);
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.onclick = () => openModal(p.url);
+    card.innerHTML = `<div class="thumb thumb-${cat.key}"><div class="thumb-badge">${catSVG[cat.key]}</div><img loading="lazy" referrerpolicy="no-referrer" src="https://drive.google.com/thumbnail?id=${id}&sz=w600" alt="${p.title}" onerror="this.remove()"><span class="thumb-tag">${cat.label}</span></div><div class="card-body"><div class="card-title">${p.title}</div></div>`;
+    g.appendChild(card);
+  });
+  wrap.appendChild(sec);
+});
+</script>
+</body>
+</html>
